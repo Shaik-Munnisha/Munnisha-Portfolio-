@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shaik Munnisha Begam · Portfolio</title>
+<meta name="claude:search" content="Personal portfolio website for Shaik Munnisha Begam, a B.Tech graduate skilled in Python, SQL and MS Excel. Sections: about, skills, education, a facial emotion based song generator project, and contact. A theme switcher restyles the whole page across 18 UI styles such as glassmorphism, neumorphism, brutalism, aurora, cyberpunk and high contrast.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Space+Grotesk:wght@500;700&family=Space+Mono:wght@400;700&family=Roboto:wght@400;500;700&family=Nunito:wght@600;800&family=Lora:wght@500;700&display=swap" rel="stylesheet">
+<style>
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+</style>
+</head>
+<body>
+
+<style>
+/* ============ THEME TOKENS ============ */
+:root,[data-theme=light]{
+  --page:#f4f6fb;--text:#151a2e;--muted:#5b6482;--accent:#3446a8;--ink:#fff;
+  --card:#fff;--border:1px solid #e3e7f3;--shadow:0 1px 2px rgba(20,30,70,.06),0 10px 28px rgba(20,30,70,.07);
+  --radius:18px;--rb:999px;--blur:0px;--fh:'Inter',system-ui,sans-serif;--fb:'Inter',system-ui,sans-serif;
+  --btn:var(--accent);--btn-border:0;--btn-shadow:none;--chipsh:none;--inset:none;
+  --solid:#fff;--sink:#151a2e;--bo:0;--b1:#fff;--b2:#fff;--b3:#fff;
+  --at:var(--accent);--h:var(--text);--hm:var(--muted);--chip:color-mix(in srgb,var(--accent) 11%,transparent);
+  --nc:var(--h);--ng:none;--fs:1;
+}
+[data-theme=dark]{--page:#0e1120;--text:#eef0fa;--muted:#9aa3c4;--accent:#8da2ff;--ink:#0e1120;--card:#171b30;--border:1px solid #262c4a;--shadow:0 10px 34px rgba(0,0,0,.45);--solid:#171b30;--sink:#eef0fa}
+[data-theme=material]{--page:#fef7ff;--text:#1d1b20;--muted:#49454f;--accent:#6750a4;--card:#f3edf7;--border:0;--shadow:0 1px 3px 1px rgba(0,0,0,.15),0 1px 2px rgba(0,0,0,.3);--radius:16px;--rb:20px;--fh:'Roboto',sans-serif;--fb:'Roboto',sans-serif;--chip:#e8def8;--solid:#fef7ff;--sink:#1d1b20}
+[data-theme=fluent]{--page:linear-gradient(135deg,#dfe9f5,#f3f3f3 45%,#e7e2f2);--text:#1b1b1b;--muted:#505050;--accent:#0f6cbd;--card:rgba(255,255,255,.72);--border:1px solid rgba(0,0,0,.07);--shadow:0 2px 4px rgba(0,0,0,.08),0 8px 16px rgba(0,0,0,.06);--radius:8px;--rb:4px;--blur:24px;--fh:'Segoe UI','Inter',sans-serif;--fb:'Segoe UI','Inter',sans-serif;--solid:#f3f3f3;--sink:#1b1b1b}
+[data-theme=glass]{--page:linear-gradient(135deg,#4f46e5,#0ea5e9 50%,#ec4899);--text:#fff;--muted:rgba(255,255,255,.82);--accent:#fff;--ink:#1e1b4b;--card:rgba(255,255,255,.16);--border:1px solid rgba(255,255,255,.38);--shadow:0 8px 32px rgba(10,10,60,.25);--radius:22px;--blur:18px;--btn:rgba(255,255,255,.28);--btn-border:1px solid rgba(255,255,255,.5);--btn-ink:#fff;--chip:rgba(255,255,255,.2);--solid:#2b2f78;--sink:#fff;--bo:.75;--b1:#ff7ad9;--b2:#7af0ff;--b3:#ffe27a}
+[data-theme=neu]{--page:#e0e5ec;--text:#3d4468;--muted:#6b7394;--accent:#5b6cff;--card:#e0e5ec;--border:0;--shadow:9px 9px 18px #a3b1c6,-9px -9px 18px #fff;--radius:26px;--btn:#e0e5ec;--btn-ink:#5b6cff;--btn-shadow:6px 6px 12px #a3b1c6,-6px -6px 12px #fff;--chip:#e0e5ec;--chipsh:inset 3px 3px 6px #a3b1c6,inset -3px -3px 6px #fff;--inset:inset 4px 4px 8px #a3b1c6,inset -4px -4px 8px #fff;--solid:#e0e5ec;--sink:#3d4468}
+[data-theme=skeuo]{--page:repeating-linear-gradient(90deg,#6b4423 0 3px,#5d3a1c 3px 8px,#6f4826 8px 11px);--text:#3a2a10;--muted:#6a5530;--accent:#1d6fd6;--card:linear-gradient(180deg,#fbf5e1,#e9dcb4);--border:1px solid #8a6a35;--shadow:0 8px 14px rgba(0,0,0,.5),inset 0 1px 0 #fffbe9;--radius:14px;--rb:10px;--fh:'Lora',Georgia,serif;--fb:'Lora',Georgia,serif;--btn:linear-gradient(#78b7ff,#1d6fd6);--btn-border:1px solid #0b4aa0;--btn-shadow:0 3px 0 #0b4aa0,0 6px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.7);--chip:linear-gradient(#fffdf4,#e4d5a8);--chipsh:inset 0 1px 0 #fff,0 1px 3px rgba(0,0,0,.35);--h:#fdf3d8;--hm:#e8d6a6;--solid:#e9dcb4;--sink:#3a2a10}
+[data-theme=flat]{--page:#ecf0f1;--text:#2c3e50;--muted:#566573;--accent:#16a085;--card:#fff;--border:0;--shadow:none;--radius:0;--rb:0;--fh:'Space Grotesk','Inter',sans-serif;--chip:#16a085;--solid:#fff;--sink:#2c3e50}
+[data-theme=semi]{--page:#f5f5f7;--text:#1f2430;--muted:#626b7d;--accent:#2563eb;--card:#fff;--border:0;--shadow:0 2px 6px rgba(0,0,0,.12);--radius:8px;--rb:8px;--solid:#fff;--sink:#1f2430}
+[data-theme=minimal]{--page:#fff;--text:#111;--muted:#777;--accent:#111;--card:transparent;--border:0;--shadow:none;--radius:0;--rb:2px;--btn:transparent;--btn-ink:#111;--btn-border:1px solid #111;--chip:#f2f2f2;--solid:#fff;--sink:#111}
+[data-theme=brutal]{--page:#ffe14d;--text:#000;--muted:#222;--accent:#ff3d81;--ink:#000;--at:#000;--card:#fff;--border:3px solid #000;--shadow:7px 7px 0 #000;--radius:0;--rb:0;--fh:'Space Grotesk',sans-serif;--fb:'Space Mono',monospace;--btn-border:3px solid #000;--btn-shadow:4px 4px 0 #000;--chip:#7cf5ff;--solid:#fff;--sink:#000}
+[data-theme=clay]{--page:linear-gradient(160deg,#f6e9ff,#ffe9f3 55%,#e5f1ff);--text:#4a3768;--muted:#7a6a96;--accent:#8b5cf6;--card:#fff;--border:0;--shadow:12px 12px 26px rgba(150,110,200,.28),inset -6px -6px 12px rgba(150,110,200,.14),inset 6px 6px 12px rgba(255,255,255,.95);--radius:34px;--rb:999px;--fh:'Nunito',sans-serif;--fb:'Nunito',sans-serif;--btn:linear-gradient(145deg,#a78bfa,#7c4dff);--btn-shadow:8px 8px 16px rgba(124,77,255,.35),inset -4px -4px 8px rgba(80,30,200,.3),inset 4px 4px 8px rgba(255,255,255,.4);--chip:#f1e8ff;--chipsh:inset 2px 2px 5px rgba(255,255,255,.9),inset -2px -2px 5px rgba(150,110,200,.2);--solid:#fff;--sink:#4a3768}
+[data-theme=aurora]{--page:#070b1a;--text:#eaf2ff;--muted:#a8b6d6;--accent:#7cf7d4;--ink:#07101f;--card:rgba(255,255,255,.06);--border:1px solid rgba(255,255,255,.13);--shadow:0 10px 40px rgba(0,0,0,.35);--radius:22px;--blur:16px;--btn:linear-gradient(90deg,#7cf7d4,#8b7bff);--btn-shadow:0 0 24px rgba(124,247,212,.45);--chip:rgba(124,247,212,.12);--solid:#0d1430;--sink:#eaf2ff;--bo:.6;--b1:#00e5b0;--b2:#7b5cff;--b3:#ff5fb7;--ng:linear-gradient(90deg,#7cf7d4,#8b7bff,#ff8ad1);--nc:transparent}
+[data-theme=liquid]{--page:#12063a;--text:#fff;--muted:#cdbdf5;--accent:#ff8ad1;--ink:#1a0638;--card:rgba(255,255,255,.1);--border:1px solid rgba(255,255,255,.2);--shadow:0 12px 40px rgba(0,0,0,.35);--radius:34px;--blur:20px;--fh:'Nunito',sans-serif;--fb:'Nunito',sans-serif;--btn:linear-gradient(120deg,#ff5f9e,#6a6bff,#00d4ff);--chip:rgba(255,255,255,.14);--solid:#2a0f6b;--sink:#fff;--bo:.85;--b1:#ff4f9a;--b2:#4f5bff;--b3:#00d0ff;--ng:linear-gradient(90deg,#ff8ad1,#8aa2ff,#7ff0ff);--nc:transparent}
+[data-theme=holo]{--page:linear-gradient(120deg,#dff6ff,#f4e2ff,#ffe9f1,#e2ffee,#dff6ff);--text:#1b1440;--muted:#5a4f86;--accent:#7a3cff;--ink:#fff;--card:linear-gradient(rgba(255,255,255,.72),rgba(255,255,255,.72)) padding-box,linear-gradient(135deg,#7df9ff,#ff7de9,#fff27d,#7dffb2,#7df9ff) border-box;--border:2px solid transparent;--shadow:0 10px 30px rgba(122,60,255,.15);--radius:22px;--blur:10px;--btn:linear-gradient(120deg,#46d9ff,#b57dff,#ff7de9,#ffe36e);--btn-ink:#1b1440;--chip:linear-gradient(120deg,rgba(125,249,255,.35),rgba(255,125,233,.3),rgba(255,242,125,.35));--solid:#f6ecff;--sink:#1b1440;--ng:linear-gradient(90deg,#17b7ff,#a05cff,#ff55d4,#ffb300);--nc:transparent}
+[data-theme=cyber]{--page:linear-gradient(rgba(0,255,247,.06) 1px,transparent 1px) 0 0/42px 42px,linear-gradient(90deg,rgba(0,255,247,.06) 1px,transparent 1px) 0 0/42px 42px,#05010f;--text:#e6faff;--muted:#8fc7d6;--accent:#00fff7;--at:#00fff7;--ink:#05010f;--card:rgba(10,5,30,.82);--border:1px solid #00fff7;--shadow:0 0 14px rgba(0,255,247,.45),inset 0 0 14px rgba(0,255,247,.12);--radius:3px;--rb:2px;--fh:'Space Mono',monospace;--fb:'Space Mono',monospace;--btn:transparent;--btn-ink:#ff00e5;--btn-border:1px solid #ff00e5;--btn-shadow:0 0 12px rgba(255,0,229,.6),inset 0 0 8px rgba(255,0,229,.25);--chip:rgba(255,0,229,.12);--solid:#0a0420;--sink:#e6faff;--h:#fff;--fs:.94}
+[data-theme=mono]{--page:#efefef;--text:#1a1a1a;--muted:#5e5e5e;--accent:#2b2b2b;--ink:#efefef;--card:#e4e4e4;--border:1px solid #cdcdcd;--shadow:0 2px 0 #c4c4c4;--radius:14px;--rb:10px;--chip:#cfcfcf;--solid:#efefef;--sink:#1a1a1a}
+[data-theme=contrast]{--page:#000;--text:#fff;--muted:#fff;--accent:#ffff00;--ink:#000;--card:#000;--border:3px solid #fff;--shadow:none;--radius:0;--rb:0;--btn-border:3px solid #fff;--chip:#000;--chipsh:inset 0 0 0 2px #fff;--solid:#000;--sink:#fff;--fs:1.08}
+
+/* ============ BASE ============ */
+body{background:var(--page);background-attachment:fixed;color:var(--text);font-family:var(--fb);font-size:calc(16px*var(--fs));line-height:1.6;min-height:100vh;transition:background .4s,color .3s;overflow-x:hidden}
+a{color:inherit}
+h1,h2,h3{font-family:var(--fh);line-height:1.15}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+[data-theme=glass] :focus-visible,[data-theme=brutal] :focus-visible{outline-color:#000}
+[data-theme=contrast] :focus-visible{outline:4px solid #0ff}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+.card{background:var(--card);border:var(--border);border-radius:var(--radius);box-shadow:var(--shadow);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur));padding:22px 24px;transition:background .3s,box-shadow .3s,border-radius .3s}
+.btn{display:inline-flex;align-items:center;gap:8px;font:600 .95rem var(--fb);padding:12px 22px;cursor:pointer;text-decoration:none;background:var(--btn);color:var(--btn-ink,var(--ink));border:var(--btn-border);border-radius:var(--rb);box-shadow:var(--btn-shadow);transition:transform .15s,box-shadow .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--h);box-shadow:none;border:1.5px solid color-mix(in srgb,var(--h) 45%,transparent)}
+.chip{display:inline-block;background:var(--chip);box-shadow:var(--chipsh);border-radius:var(--rb);padding:6px 14px;font-size:.85rem;font-weight:600;color:var(--text)}
+.bg{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.blob{position:absolute;width:48vmax;height:48vmax;border-radius:50%;filter:blur(70px);opacity:var(--bo);animation:drift 18s ease-in-out infinite alternate;transition:opacity .5s}
+.blob:nth-child(1){background:var(--b1);top:-15%;left:-12%}
+.blob:nth-child(2){background:var(--b2);bottom:-20%;right:-14%;animation-delay:-6s}
+.blob:nth-child(3){background:var(--b3);top:35%;left:35%;width:34vmax;height:34vmax;animation-delay:-11s}
+@keyframes drift{to{transform:translate(8vw,6vh) scale(1.2) rotate(40deg)}}
+@keyframes morph{0%,100%{border-radius:34px 60px 34px 60px}50%{border-radius:60px 34px 60px 34px}}
+@keyframes hue{0%{background-position:0 50%}100%{background-position:200% 50%}}
+.js .rv{opacity:0;transform:translateY(22px);transition:opacity .7s,transform .7s}
+.js .rv.in{opacity:1;transform:none}
+section{padding:54px 0 10px}
+.sh{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.sh .n{font:700 .8rem var(--fh);color:var(--at);letter-spacing:.12em}
+.sh h2{font-size:clamp(1.6rem,4.5vw,2.2rem);color:var(--h)}
+.sh::after{content:"";flex:1;height:2px;background:color-mix(in srgb,var(--h) 18%,transparent)}
+
+/* theme extras */
+[data-theme=skeuo] h1,[data-theme=skeuo] h2{text-shadow:0 2px 3px rgba(0,0,0,.6)}
+[data-theme=skeuo] .card h3{text-shadow:0 1px 0 rgba(255,255,255,.8)}
+[data-theme=skeuo] .btn:active{transform:translateY(3px);box-shadow:0 0 0 #0b4aa0,inset 0 2px 4px rgba(0,0,0,.4)}
+[data-theme=flat] .card{border-top:5px solid var(--accent)}
+[data-theme=flat] .chip{color:#fff}
+[data-theme=flat] .tl li::before{border-radius:0}
+[data-theme=minimal] .card{border-bottom:1px solid #e3e3e3;padding-left:0;padding-right:0}
+[data-theme=minimal] body,[data-theme=minimal] .card{font-weight:300}
+[data-theme=minimal] .btn:hover{background:#111;color:#fff}
+[data-theme=brutal] h1,[data-theme=brutal] h2,[data-theme=brutal] h3{text-transform:uppercase}
+[data-theme=brutal] .btn:hover{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+[data-theme=brutal] .btn.ghost{background:#fff;color:#000;border:3px solid #000}
+[data-theme=neu] .btn:active{box-shadow:var(--inset);transform:none}
+[data-theme=neu] .btn.ghost{border:0;box-shadow:var(--btn-shadow);color:var(--accent)}
+[data-theme=clay] .btn.ghost{background:#fff;color:#7c4dff;border:0;box-shadow:6px 6px 14px rgba(150,110,200,.25),inset -3px -3px 6px rgba(150,110,200,.12),inset 3px 3px 6px #fff}
+[data-theme=liquid] .card,[data-theme=liquid] .avatar{animation:morph 10s ease-in-out infinite}
+[data-theme=holo] body{background-size:300% 300%;animation:hue 14s linear infinite}
+[data-theme=holo] .btn{background-size:200% 100%;animation:hue 6s linear infinite}
+[data-theme=cyber] h1,[data-theme=cyber] h2,[data-theme=cyber] h3{text-transform:uppercase;letter-spacing:.04em;text-shadow:0 0 10px currentColor}
+[data-theme=cyber] .btn.ghost{color:#00fff7;border-color:#00fff7;box-shadow:0 0 10px rgba(0,255,247,.5)}
+[data-theme=cyber] .btn:hover{background:rgba(255,0,229,.2)}
+[data-theme=mono] .chip:nth-child(2n){background:#bdbdbd}
+[data-theme=mono] .chip:nth-child(3n){background:#9a9a9a;color:#fff}
+[data-theme=contrast] a{text-decoration:underline}
+[data-theme=contrast] .btn.ghost{border-color:#fff}
+[data-theme=glass] .btn.ghost,[data-theme=aurora] .btn.ghost,[data-theme=liquid] .btn.ghost{border-color:rgba(255,255,255,.5)}
+</style>
+
+<div class="bg" aria-hidden="true"><i class="blob"></i><i class="blob"></i><i class="blob"></i></div>
+
+<style>
+nav{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--solid) 72%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--sink);border-bottom:1px solid color-mix(in srgb,var(--sink) 14%,transparent)}
+nav .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.brand{font:800 1.1rem var(--fh);text-decoration:none;color:var(--sink)}
+.links{display:none;gap:22px}
+.links a{text-decoration:none;font-size:.92rem;font-weight:500;opacity:.8}
+.links a:hover{opacity:1}
+@media(min-width:720px){.links{display:flex}}
+.mode{width:42px;height:42px;display:grid;place-items:center;border-radius:50%;cursor:pointer;background:transparent;color:var(--sink);border:1px solid color-mix(in srgb,var(--sink) 25%,transparent);font-size:1.1rem}
+</style>
+<nav>
+  <div class="wrap">
+    <a class="brand" href="#top">Munnisha<span style="color:var(--at)">.</span></a>
+    <div class="links"><a href="#about">About</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#project">Project</a><a href="#contact">Contact</a></div>
+    <button class="mode" id="mode" aria-label="Switch between light and dark">◐</button>
+  </div>
+</nav>
+
+<style>
+.hero{padding:48px 0 20px;display:grid;gap:28px;align-items:center}
+@media(min-width:760px){.hero{grid-template-columns:auto 1fr;gap:44px;padding-top:80px}}
+.avatar{width:132px;height:132px;border-radius:50%;display:grid;place-items:center;font:800 2.8rem var(--fh);background:var(--card);border:var(--border);box-shadow:var(--shadow);color:var(--at);-webkit-backdrop-filter:blur(var(--blur));backdrop-filter:blur(var(--blur))}
+@media(min-width:760px){.avatar{width:190px;height:190px;font-size:4rem}}
+.hi{font:600 .95rem var(--fh);color:var(--at);letter-spacing:.08em;text-transform:uppercase}
+.name{font-size:clamp(2.2rem,8vw,3.8rem);font-weight:800;margin:6px 0 10px;color:var(--nc);background:var(--ng);-webkit-background-clip:text;background-clip:text}
+.role{font-size:clamp(1.05rem,3vw,1.3rem);color:var(--hm);max-width:34em}
+.loc{display:inline-flex;gap:6px;margin-top:14px;font-size:.9rem;color:var(--hm)}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:34px}
+.stat{text-align:center;padding:16px 8px}
+.stat b{display:block;font:800 1.9rem var(--fh);color:var(--at)}
+.stat span{font-size:.82rem;color:var(--muted)}
+</style>
+<header class="wrap" id="top">
+  <div class="hero">
+    <div class="avatar" aria-hidden="true">SM</div>
+    <div>
+      <div class="hi">Hello, I'm</div>
+      <h1 class="name">Shaik Munnisha Begam</h1>
+      <p class="role">B.Tech graduate working with Python, SQL and MS Excel, building machine-learning ideas like a facial-emotion song generator.</p>
+      <div class="loc">📍 Ramannapalem, Vemsoor Mandal, Khammam district</div>
+      <div class="cta"><a class="btn" href="#contact">Get in touch</a><a class="btn ghost" href="#project">See my project</a></div>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="card stat"><b>7.8</b><span>B.Tech score</span></div>
+    <div class="card stat"><b>3</b><span>Core skills</span></div>
+    <div class="card stat"><b>2</b><span>Languages</span></div>
+  </div>
+</header>
+
+<main class="wrap">
+
+<style>.about p{font-size:1.08rem}</style>
+<section id="about" class="rv">
+  <div class="sh"><span class="n">01</span><h2>About me</h2></div>
+  <div class="card about"><p>I'm looking for a challenging position in a reputed organization where I can apply my technical skills, improve my communication abilities and learn new technologies, while contributing to the growth of the organization and developing my professional career.</p></div>
+</section>
+
+<style>
+.sk{display:grid;gap:16px}
+@media(min-width:720px){.sk{grid-template-columns:2fr 1fr}}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:14px}
+.tile{padding:20px 8px;text-align:center;font:700 1.05rem var(--fh);border-radius:calc(var(--radius)*.7);background:var(--chip);box-shadow:var(--chipsh);color:var(--text)}
+.tile i{display:block;font-style:normal;font-size:1.8rem;margin-bottom:6px}
+[data-theme=flat] .tile{color:#fff}
+[data-theme=flat] .tile:nth-child(1){background:#2980b9}[data-theme=flat] .tile:nth-child(2){background:#e67e22}[data-theme=flat] .tile:nth-child(3){background:#27ae60}
+.card h3{font-size:1.1rem;color:var(--text)}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+</style>
+<section id="skills" class="rv">
+  <div class="sh"><span class="n">02</span><h2>Skills &amp; languages</h2></div>
+  <div class="sk">
+    <div class="card"><h3>Technical skills</h3>
+      <div class="tiles"><div class="tile"><i>🐍</i>Python</div><div class="tile"><i>🗄️</i>SQL</div><div class="tile"><i>📊</i>MS Excel</div></div>
+    </div>
+    <div class="card"><h3>Languages</h3>
+      <div class="chips"><span class="chip">English</span><span class="chip">Telugu</span></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tl{list-style:none;padding:0 0 0 26px;position:relative;display:grid;gap:16px}
+.tl::before{content:"";position:absolute;left:7px;top:8px;bottom:8px;width:2px;background:color-mix(in srgb,var(--h) 25%,transparent)}
+.tl li{position:relative}
+.tl li::before{content:"";position:absolute;left:-26px;top:26px;width:16px;height:16px;border-radius:50%;background:var(--accent);border:3px solid var(--solid);box-sizing:border-box}
+.tl .card{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 16px;align-items:center}
+.tl h3{font-size:1.05rem}
+.tl p{color:var(--muted);font-size:.92rem}
+.score{font:800 1.3rem var(--fh);color:var(--at);text-align:right}
+.score small{display:block;font:500 .72rem var(--fb);color:var(--muted)}
+</style>
+<section id="education" class="rv">
+  <div class="sh"><span class="n">03</span><h2>Education</h2></div>
+  <ul class="tl">
+    <li><div class="card"><div><h3>Kodada Institute of Technology &amp; Science for Women</h3><p>Bachelor of Technology</p></div><div class="score">7.8<small>score</small></div></div></li>
+    <li><div class="card"><div><h3>TMRJC, Khammam</h3><p>Intermediate</p></div><div class="score">707<small>marks</small></div></div></li>
+    <li><div class="card"><div><h3>TMRS, Khammam</h3><p>SSC</p></div><div class="score">10<small>score</small></div></div></li>
+  </ul>
+</section>
+
+<style>
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:18px 0}
+.flow .chip{padding:10px 16px}
+.flow .ar{color:var(--at);font-weight:800}
+.proj p{color:var(--muted)}
+</style>
+<section id="project" class="rv">
+  <div class="sh"><span class="n">04</span><h2>Project</h2></div>
+  <div class="card proj">
+    <h3 style="font-size:1.4rem">Facial Emotion Based Song Generator</h3>
+    <p style="margin-top:10px">Recognizes a user's emotion from their facial expression, then recommends or generates songs that suit the mood. It combines computer vision, machine learning and music recommendation for a personalized, interactive listening experience.</p>
+    <div class="flow"><span class="chip">😀 Face</span><span class="ar">→</span><span class="chip">🧠 Emotion</span><span class="ar">→</span><span class="chip">🎵 Songs</span></div>
+    <div class="chips" style="margin-top:0"><span class="chip">Computer Vision</span><span class="chip">Machine Learning</span><span class="chip">Music Recommendation</span></div>
+  </div>
+</section>
+
+<style>
+.ct{display:grid;gap:14px}
+@media(min-width:720px){.ct{grid-template-columns:repeat(3,1fr)}}
+.ct .card{display:flex;flex-direction:column;gap:6px;overflow-wrap:anywhere}
+.ct small{font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--at);font-size:.72rem}
+.ct a{font-weight:600;text-decoration:none}
+.cp{align-self:flex-start;margin-top:8px;padding:8px 16px;font-size:.85rem}
+</style>
+<section id="contact" class="rv">
+  <div class="sh"><span class="n">05</span><h2>Contact</h2></div>
+  <div class="ct">
+    <div class="card"><small>Email</small><a href="mailto:munnishashaik698@gmail.com">munnishashaik698@gmail.com</a><button class="btn ghost cp" data-copy="munnishashaik698@gmail.com">Copy email</button></div>
+    <div class="card"><small>Phone</small><a href="tel:+917842790698">+91 78427 90698</a><button class="btn ghost cp" data-copy="+917842790698">Copy number</button></div>
+    <div class="card"><small>Location</small><span style="font-weight:600">Ramannapalem, Vemsoor Mandal, Khammam district</span></div>
+  </div>
+</section>
+</main>
+
+<style>
+footer{text-align:center;padding:56px 20px 110px;color:var(--hm);font-size:.9rem}
+.tbtn{position:fixed;right:16px;bottom:16px;z-index:40;padding:14px 20px;box-shadow:var(--btn-shadow),0 8px 24px rgba(0,0,0,.28)}
+.panel{position:fixed;z-index:50;left:12px;right:12px;bottom:78px;max-width:440px;margin-left:auto;max-height:72vh;overflow:auto;background:var(--solid);color:var(--sink);border:1px solid color-mix(in srgb,var(--sink) 20%,transparent);border-radius:20px;padding:16px;box-shadow:0 20px 60px rgba(0,0,0,.4);display:none;font-family:'Inter',system-ui,sans-serif}
+.panel.open{display:block}
+.panel h4{font:700 1rem 'Inter',sans-serif;margin-bottom:2px}
+.panel .sub{font-size:.8rem;opacity:.7;margin-bottom:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:10px;padding:9px 10px;border-radius:12px;background:transparent;color:inherit;border:1px solid color-mix(in srgb,var(--sink) 18%,transparent);font:500 .85rem 'Inter',sans-serif;cursor:pointer;text-align:left}
+.opt:hover{background:color-mix(in srgb,var(--sink) 8%,transparent)}
+.opt[aria-pressed=true]{background:color-mix(in srgb,var(--sink) 15%,transparent);border-color:var(--sink);font-weight:700}
+.sw{width:24px;height:24px;border-radius:50%;flex:none;border:1px solid rgba(128,128,128,.5)}
+.desc{margin-top:12px;padding-top:12px;border-top:1px solid color-mix(in srgb,var(--sink) 18%,transparent);font-size:.82rem;line-height:1.5}
+.desc b{display:block;font-size:.9rem}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%) translateY(20px);background:#111;color:#fff;padding:10px 18px;border-radius:999px;font:600 .85rem 'Inter',sans-serif;opacity:0;pointer-events:none;transition:.25s;z-index:60}
+.toast.show{opacity:1;transform:translateX(-50%)}
+</style>
+<footer>© <span id="yr"></span> Shaik Munnisha Begam · Try the 🎨 Theme button to restyle this page.</footer>
+
+<button class="btn tbtn" id="tbtn" aria-expanded="false" aria-controls="panel">🎨 <span id="tname">Theme</span></button>
+<div class="panel" id="panel" role="dialog" aria-label="Choose a theme">
+  <h4>Choose a UI style</h4>
+  <div class="sub">18 themes · your pick is remembered</div>
+  <div class="grid" id="grid"></div>
+  <div class="desc" id="desc"></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+const T=[
+['light','Light','Changes the colour palette while keeping hierarchy.','Gmail light mode','#f4f6fb','#3446a8'],
+['dark','Dark','Dark palette, same hierarchy and layout.','Gmail dark mode','#0e1120','#8da2ff'],
+['material','Material','Elevation, tonal surfaces and rounded shapes.','Material Design','#fef7ff','#6750a4'],
+['fluent','Fluent','Acrylic translucency and subtle depth.','Fluent Design','#dfe9f5','#0f6cbd'],
+['glass','Glassmorphism','Frosted glass surfaces with blur and transparency.','Windows 11 panels','#4f46e5','#ec4899'],
+['neu','Neumorphism','Soft shadows make elements look raised or inset.','Rounded buttons with subtle depth','#e0e5ec','#5b6cff'],
+['skeuo','Skeuomorphism','Mimics real-world materials: wood, paper, glossy buttons.','Calculator app resembling a physical one','#6b4423','#1d6fd6'],
+['flat','Flat','Minimal colour blocks and no depth.','Microsoft Metro UI','#ecf0f1','#16a085'],
+['semi','Semi-flat','Flat design with subtle shadows and elevation.','Modern Android apps','#f5f5f7','#2563eb'],
+['minimal','Minimalism','Reduces visual elements to the essentials.','Apple settings interface','#ffffff','#111111'],
+['brutal','Brutalism','Intentionally raw, bold and unconventional.','Experimental portfolio sites','#ffe14d','#ff3d81'],
+['clay','Claymorphism','Soft, clay-like 3D components.','Rounded cards with soft lighting','#f6e9ff','#8b5cf6'],
+['aurora','Aurora','Dynamic gradients and glowing backgrounds.','AI dashboards and landing pages','#070b1a','#7cf7d4'],
+['liquid','Liquid','Fluid, blob-like animated shapes.','Modern startup websites','#12063a','#ff4f9a'],
+['holo','Holographic','Iridescent colours with futuristic effects.','Cyberpunk dashboards','#7df9ff','#ff7de9'],
+['cyber','Cyberpunk / Neon','High contrast with glowing neon accents.','Gaming interfaces','#05010f','#00fff7'],
+['mono','Monochrome','A single-colour palette in varying shades.','Black-and-white productivity apps','#efefef','#2b2b2b'],
+['contrast','High contrast','Accessibility-focused colours and typography.','Windows High Contrast theme','#000000','#ffff00']
+];
+const root=document.documentElement,grid=document.getElementById('grid'),desc=document.getElementById('desc'),tname=document.getElementById('tname'),panel=document.getElementById('panel'),tbtn=document.getElementById('tbtn');
+function save(id){try{localStorage.setItem('portfolio-theme',id)}catch(e){}}
+function load(){try{return localStorage.getItem('portfolio-theme')}catch(e){return null}}
+function apply(id,persist){
+  const t=T.find(x=>x[0]===id)||T[0];
+  root.dataset.theme=t[0];
+  tname.textContent=t[1];
+  desc.innerHTML='<b>'+t[1]+'</b>'+t[2]+' <i>e.g. '+t[3]+'</i>';
+  grid.querySelectorAll('.opt').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===t[0]));
+  if(persist)save(t[0]);
+}
+T.forEach(t=>{
+  const b=document.createElement('button');b.className='opt';b.dataset.id=t[0];b.setAttribute('aria-pressed','false');
+  b.innerHTML='<span class="sw" style="background:linear-gradient(135deg,'+t[4]+' 50%,'+t[5]+' 50%)"></span>'+t[1];
+  b.onclick=()=>apply(t[0],true);
+  grid.appendChild(b);
+});
+const dm=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
+apply(load()||(dm?'dark':'light'),false);
+document.getElementById('mode').onclick=()=>apply(root.dataset.theme==='dark'?'light':'dark',true);
+function setPanel(o){panel.classList.toggle('open',o);tbtn.setAttribute('aria-expanded',o)}
+tbtn.onclick=e=>{e.stopPropagation();setPanel(!panel.classList.contains('open'))};
+document.addEventListener('click',e=>{if(!panel.contains(e.target))setPanel(false)});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')setPanel(false)});
+const toast=document.getElementById('toast');
+function say(m){toast.textContent=m;toast.classList.add('show');setTimeout(()=>toast.classList.remove('show'),1800)}
+document.querySelectorAll('[data-copy]').forEach(b=>b.onclick=async()=>{
+  try{await navigator.clipboard.writeText(b.dataset.copy);say('Copied!')}catch(e){say(b.dataset.copy)}
+});
+document.getElementById('yr').textContent=new Date().getFullYear();
+root.classList.add('js');
+const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.08}):null;
+document.querySelectorAll('.rv').forEach(el=>io?io.observe(el):el.classList.add('in'));
+</script>
+</body>
+</html>
